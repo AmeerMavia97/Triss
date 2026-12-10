@@ -50,9 +50,10 @@ section{padding:130px 0}
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 28px;border-radius:999px;font:600 15.5px/1 var(--body);border:1px solid transparent;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-3px)}
-.btn .go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;margin-right:-19px;background:var(--night);color:var(--gold-lt);transition:transform .25s}
+.btn.has-go{padding:0 7px 0 30px;gap:20px}
+.btn .go{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:var(--night);color:var(--gold-lt);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .btn:hover .go{transform:rotate(-45deg)}
-.go svg{width:17px;height:17px}
+.go svg{width:18px;height:18px}
 .btn-gold{background:linear-gradient(135deg,#E3CD97,#B59A61);color:var(--night);box-shadow:0 18px 40px -18px rgba(181,154,97,.8)}
 .btn-green{background:var(--forest);color:var(--ivory);box-shadow:0 18px 36px -18px rgba(36,59,42,.8)}
 .btn-green .go{background:var(--gold-lt);color:var(--night)}
@@ -62,11 +63,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 /* ---------- Header ---------- */
 header{position:fixed;inset:16px 0 auto;z-index:60}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px;padding:0 10px 0 12px;border-radius:999px;border:1px solid rgba(246,243,235,.14);background:rgba(20,36,25,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ivory);transition:background .3s,color .3s,box-shadow .3s}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px;padding:0 10px;border-radius:999px;border:1px solid rgba(246,243,235,.14);background:rgba(20,36,25,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--ivory);transition:background .3s,color .3s,box-shadow .3s}
 header.solid .bar{background:rgba(255,253,248,.94);color:var(--charcoal);border-color:rgba(36,59,42,.1);box-shadow:0 18px 40px -24px rgba(20,36,25,.4)}
 .brand{display:flex;align-items:center;gap:12px}
-.seal{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
-.seal img{width:42px;height:44px;object-fit:contain}
+.seal{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 0 0 1.5px var(--gold),0 0 0 4px rgba(181,154,97,.2)}
+.seal img{width:44px;height:44px;object-fit:contain}
 .brand b{display:block;font:800 17px/1.15 var(--head);letter-spacing:.02em}
 .brand small{display:block;font-size:12px;opacity:.7}
 .links{display:flex;align-items:center;gap:30px;font-size:14.5px;font-weight:500}
@@ -84,7 +85,6 @@ header.solid .bar{background:rgba(255,253,248,.94);color:var(--charcoal);border-
 .hero h1 em{display:block;font-size:1.12em;background:linear-gradient(100deg,#F1E0B5,#B59A61 55%,#E8D4A0);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
 .hero .lead{font-size:clamp(17px,1.6vw,20px);color:#B9C4B5;max-width:70ch;margin:16px auto 0;font-weight:300}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:28px}
-.cta .btn-gold{margin-right:12px}
 .arches{display:grid;grid-template-columns:1fr 1.28fr 1fr;gap:34px;align-items:end;max-width:1040px;margin:50px auto 0}
 .arch{position:relative}
 .arch .photo{-webkit-mask:var(--arch) center/100% 100% no-repeat;mask:var(--arch) center/100% 100% no-repeat;aspect-ratio:100/138;overflow:hidden;background:var(--forest)}
@@ -311,8 +311,6 @@ footer{background:var(--night);color:#AFBAAB;border-top:1px solid rgba(220,197,1
 .foot nav a:hover{color:var(--gold-lt)}
 .giant{font:800 clamp(100px,27vw,390px)/.78 var(--head);text-align:center;letter-spacing:-.04em;margin-top:44px;background:linear-gradient(180deg,rgba(220,197,142,.3),rgba(220,197,142,0));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 .copy{text-align:center;font-size:13px;padding:22px 24px 28px}
-.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;height:56px;padding:0 22px 0 18px;border-radius:999px;background:var(--forest);color:var(--ivory);border:1px solid var(--gold);font-weight:600;font-size:14.5px;box-shadow:0 18px 34px -12px rgba(0,0,0,.5)}
-.wa svg{width:24px;height:24px;color:var(--gold-lt)}
 
 /* ---------- Motion ---------- */
 .js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -361,8 +359,7 @@ footer{background:var(--night);color:#AFBAAB;border-top:1px solid rgba(220,197,1
   .arches{grid-template-columns:1fr;max-width:290px}
   .arch.side{display:none}
   .cta .btn{width:100%}
-  .cta .btn-gold{margin-right:0}
-  .cta .go{margin-right:-12px}
+  .cta .btn.has-go{justify-content:space-between}
   .inline-img{display:none}
   .tile{padding:22px}
   .num{font-size:76px}
@@ -375,8 +372,6 @@ footer{background:var(--night);color:#AFBAAB;border-top:1px solid rgba(220,197,1
   .docs{padding:24px}
   form{padding:28px 22px;border-radius:28px}
   .faq p{padding-right:24px}
-  .wa{width:56px;padding:0;justify-content:center}
-  .wa span{display:none}
 }
 </style>
 </head>
@@ -386,7 +381,7 @@ footer{background:var(--night);color:#AFBAAB;border-top:1px solid rgba(220,197,1
 <header id="header">
   <div class="wrap bar">
     <a href="#top" class="brand">
-      <span class="seal"><img src="images/logo.png" alt="TRISS logo"></span>
+      <span class="seal"><img src="images/logo-trim.png" alt="TRISS logo"></span>
       <span><b>TRISS</b><small>The Reflection of Islam School</small></span>
     </a>
     <nav class="links" id="menu">
@@ -412,7 +407,7 @@ footer{background:var(--night);color:#AFBAAB;border-top:1px solid rgba(220,197,1
     <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>    <h1>Modern education in a complete <em>Islamic environment</em></h1>
     <p class="lead">Your child prepares for Matric with the Sindh Board, and learns to read the Quran along the way.</p>
     <div class="cta">
-      <a href="#contact" class="btn btn-gold">Start admission inquiry
+      <a href="#contact" class="btn btn-gold has-go">Start admission inquiry
         <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a href="#admissions" class="btn btn-line">See fees &amp; age limits</a>
     </div>
@@ -557,7 +552,7 @@ footer{background:var(--night);color:#AFBAAB;border-top:1px solid rgba(220,197,1
         <blockquote>“We want every child to grow in knowledge, character and faith, and we work with each family to make that happen.”</blockquote>
         <p>Our teachers know their students well. They help each child build strong foundations, take pride in good work and treat others with kindness and respect.</p>
         <p>Our door is always open. If you have a question or a concern, please speak to us; we are here to help your child do well.</p>
-        <div class="sign"><span class="seal"><img src="images/logo.png" alt=""></span><div><b>The Principal</b><small>The Reflection of Islam School</small></div></div>
+        <div class="sign"><span class="seal"><img src="images/logo-trim.png" alt=""></span><div><b>The Principal</b><small>The Reflection of Islam School</small></div></div>
       </div>
     </div>
   </div>
@@ -764,7 +759,7 @@ footer{background:var(--night);color:#AFBAAB;border-top:1px solid rgba(220,197,1
 <footer>
   <div class="wrap foot">
     <a href="#top" class="brand">
-      <span class="seal"><img src="images/logo.png" alt=""></span>
+      <span class="seal"><img src="images/logo-trim.png" alt=""></span>
       <span><b>The Reflection of Islam School</b><small>Modern education in a complete Islamic environment</small></span>
     </a>
     <nav>
@@ -774,11 +769,6 @@ footer{background:var(--night);color:#AFBAAB;border-top:1px solid rgba(220,197,1
   <div class="giant" aria-hidden="true">TRISS</div>
   <div class="copy">© <span id="year">2026</span> The Reflection of Islam School. All rights reserved.</div>
 </footer>
-
-<a class="wa" href="https://wa.me/923233974058" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9c0 3.5 2.5 6 6 6l1-1.5-2-1-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1-1-2z"/></svg>
-  <span>WhatsApp</span>
-</a>
 
 <script>
 const header = document.getElementById("header");
